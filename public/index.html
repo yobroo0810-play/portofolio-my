@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noufal Rizqi Raditya — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="bg-gradient"></div>
+<div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<nav class="navbar">
+  <a href="#" class="logo">NR<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="/admin.html" class="admin-link">Admin</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+</nav>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <div class="badge">✨ Selamat datang di portfolio saya</div>
+    <h1 class="hero-title">Hi, saya <span class="gradient-text" id="heroName">Noufal Rizqi Raditya</span></h1>
+    <p class="hero-subtitle" id="heroTagline">Full Stack Developer & UI/UX Enthusiast</p>
+    <p class="hero-desc">
+      Siswa <strong id="heroSchool">SMKN 2 Klaten</strong> jurusan <strong id="heroMajor">PPLG</strong>,
+      angkatan lulus <strong id="heroGrad">2029/2030</strong>.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">Lihat Projects</a>
+      <a href="#contact" class="btn btn-ghost">Hubungi Saya</a>
+    </div>
+    <div class="hero-socials" id="heroSocials"></div>
+  </div>
+  <div class="hero-visual">
+    <div class="code-card">
+      <div class="code-header">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="code-title">noufal.js</span>
+      </div>
+<pre class="code-body"><code><span class="kw">const</span> <span class="var">developer</span> = {
+  name: <span class="str">"Noufal Rizqi Raditya"</span>,
+  school: <span class="str">"SMKN 2 Klaten"</span>,
+  major: <span class="str">"PPLG"</span>,
+  graduation: <span class="str">"2029/2030"</span>
+};
+
+<span class="kw">export default</span> <span class="var">developer</span>;</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="section-header">
+    <span class="section-tag">Tentang Saya</span>
+    <h2>Kenalan yuk!</h2>
+  </div>
+  <div class="about-grid">
+    <div class="glass about-card">
+      <h3>🎓 Pendidikan</h3>
+      <p><strong id="aboutSchool">-</strong></p>
+      <p>Jurusan: <span id="aboutMajor">-</span></p>
+      <p>Lulus: <span id="aboutGrad">-</span></p>
+    </div>
+    <div class="glass about-card">
+      <h3>💡 Passion</h3>
+      <p id="aboutBio">-</p>
+    </div>
+    <div class="glass about-card">
+      <h3>📞 Kontak</h3>
+      <p>📱 <span id="aboutPhone">-</span></p>
+      <p>✉️ <span id="aboutEmail">-</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section">
+  <div class="section-header">
+    <span class="section-tag">Skills</span>
+    <h2>Tech Stack Saya</h2>
+  </div>
+  <div class="skills-container" id="skillsContainer"></div>
+</section>
+
+<section id="projects" class="section">
+  <div class="section-header">
+    <span class="section-tag">Portfolio</span>
+    <h2>Project Unggulan</h2>
+  </div>
+  <div class="projects-grid" id="projectsGrid"></div>
+</section>
+
+<section id="contact" class="section">
+  <div class="section-header">
+    <span class="section-tag">Kontak</span>
+    <h2>Mari Bicara!</h2>
+  </div>
+  <div class="contact-wrapper">
+    <form class="glass contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama</label>
+          <input type="text" name="name" required placeholder="Nama kamu">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" required placeholder="email@example.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Pesan</label>
+        <textarea name="message" rows="5" required placeholder="Tulis pesan..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+      <div class="form-status" id="formStatus"></div>
+    </form>
+    <div class="glass contact-info">
+      <h3>Info Kontak</h3>
+      <div class="info-item"><span>📱</span><div><strong>Telepon</strong><p id="contactPhone">-</p></div></div>
+      <div class="info-item"><span>✉️</span><div><strong>Email</strong><p id="contactEmail">-</p></div></div>
+      <div class="info-item"><span>🎓</span><div><strong>Sekolah</strong><p id="contactSchool">-</p></div></div>
+      <div class="socials-large" id="contactSocials"></div>
+    </div>
+  </div>
+</section>
+
+<footer><p>© 2026 Noufal Rizqi Raditya</p></footer>
+<script src="/js/main.js"></script>
+</body>
+</html>
