@@ -1,4 +1,4 @@
-const Database = require('better-sqlite3');
+﻿const Database = require('better-sqlite3');
 const bcrypt = require('bcryptjs');
 const path = require('path');
 const fs = require('fs');
@@ -47,22 +47,29 @@ db.prepare('DELETE FROM users WHERE username = ?').run(adminUsername);
 db.prepare('INSERT INTO users (username, password_hash) VALUES (?, ?)')
   .run(adminUsername, bcrypt.hashSync(adminPassword, 10));
 
-if (!db.prepare('SELECT * FROM profile WHERE id=1').get()) {
-  db.prepare(`INSERT INTO profile VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
-    'Noufal Rizqi Raditya',
-    'Full Stack Developer & UI/UX Enthusiast',
-    'Saya adalah siswa SMKN 2 Klaten jurusan PPLG yang passionate dalam membangun aplikasi web modern.',
-    'SMKN 2 Klaten',
-    'PPLG',
-    '2029/2030',
-    '+62 812-0000-0000',
-    'noufal2433553@gmail.com',
-    'https://www.instagram.com/sinoppppaalll/',
-    'https://github.com/yobroo0810-play',
-    'https://linkedin.com/in/noufalrzq',
-    ''
-  );
-}
+const profileSeed = {
+  name: 'Noufal Rizqi Raditya',
+  tagline: 'Full Stack Developer & UI/UX Enthusiast',
+  bio: 'Saya adalah siswa SMKN 2 Klaten jurusan PPLG yang passionate dalam membangun aplikasi web modern.',
+  school: 'SMKN 2 Klaten',
+  major: 'PPLG',
+  graduation: '2029/2030',
+  phone: '+62 812-0000-0000',
+  email: 'noufal2433553@gmail.com',
+  instagram: 'https://www.instagram.com/sinoppppaalll/',
+  github: 'https://github.com/yobroo0810-play',
+  linkedin: 'https://linkedin.com/in/noufalrzq',
+  avatar: ''
+};
+
+db.prepare(`
+INSERT INTO profile (id, name, tagline, bio, school, major, graduation, phone, email, instagram, github, linkedin, avatar)
+VALUES (1, @name, @tagline, @bio, @school, @major, @graduation, @phone, @email, @instagram, @github, @linkedin, @avatar)
+ON CONFLICT(id) DO UPDATE SET
+  instagram = excluded.instagram,
+  email = excluded.email,
+  github = excluded.github
+`).run(profileSeed);
 
 if (db.prepare('SELECT COUNT(*) c FROM skills').get().c === 0) {
   const ins = db.prepare('INSERT INTO skills (name, level, category) VALUES (?,?,?)');
