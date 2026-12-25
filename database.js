@@ -2,7 +2,8 @@
 const bcrypt = require('bcryptjs');
 const path = require('path');
 
-const db = new Database(path.join(__dirname, 'portfolio.db'));
+const dbPath = process.env.DATABASE_PATH || path.join(__dirname, 'portfolio.db');
+const db = new Database(dbPath);
 db.pragma('journal_mode = WAL');
 
 db.exec(`
@@ -40,10 +41,12 @@ CREATE TABLE IF NOT EXISTS messages (
 );
 `);
 
-if (!db.prepare('SELECT * FROM users WHERE username=?').get('admin')) {
-  db.prepare('INSERT INTO users (username, password_hash) VALUES (?,?)')
-    .run('admin', bcrypt.hashSync('admin123', 10));
-}
+// Sinkronkan akun admin setiap kali server start
+const adminUsername = process.env.ADMIN_USERNAME || 'admin';
+const adminPassword = process.env.ADMIN_PASSWORD || 'Noufal2026!';
+db.prepare('DELETE FROM users').run();
+db.prepare('INSERT INTO users (username, password_hash) VALUES (?, ?)')
+  .run(adminUsername, bcrypt.hashSync(adminPassword, 10));
 
 if (!db.prepare('SELECT * FROM profile WHERE id=1').get()) {
   db.prepare(`INSERT INTO profile VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
