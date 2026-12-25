@@ -28,15 +28,12 @@ function auth(req, res, next) {
 app.get('/api/profile', (req, res) => {
   res.json(db.prepare('SELECT * FROM profile WHERE id=1').get() || {});
 });
-
 app.get('/api/projects', (req, res) => {
   res.json(db.prepare('SELECT * FROM projects ORDER BY created_at DESC').all());
 });
-
 app.get('/api/skills', (req, res) => {
   res.json(db.prepare('SELECT * FROM skills ORDER BY category, level DESC').all());
 });
-
 app.post('/api/messages', (req, res) => {
   const { name, email, message } = req.body;
   if (!name || !email || !message)
@@ -80,14 +77,12 @@ app.post('/api/admin/projects', auth, (req, res) => {
     .run(title, description, tech_stack, image_url, link);
   res.json({ id: info.lastInsertRowid });
 });
-
 app.put('/api/admin/projects/:id', auth, (req, res) => {
   const { title, description, tech_stack, image_url, link } = req.body;
   db.prepare('UPDATE projects SET title=?, description=?, tech_stack=?, image_url=?, link=? WHERE id=?')
     .run(title, description, tech_stack, image_url, link, req.params.id);
   res.json({ success: true });
 });
-
 app.delete('/api/admin/projects/:id', auth, (req, res) => {
   db.prepare('DELETE FROM projects WHERE id=?').run(req.params.id);
   res.json({ success: true });
@@ -100,7 +95,6 @@ app.post('/api/admin/skills', auth, (req, res) => {
     .run(name, level, category);
   res.json({ id: info.lastInsertRowid });
 });
-
 app.delete('/api/admin/skills/:id', auth, (req, res) => {
   db.prepare('DELETE FROM skills WHERE id=?').run(req.params.id);
   res.json({ success: true });
@@ -109,19 +103,17 @@ app.delete('/api/admin/skills/:id', auth, (req, res) => {
 app.get('/api/admin/messages', auth, (req, res) => {
   res.json(db.prepare('SELECT * FROM messages ORDER BY created_at DESC').all());
 });
-
 app.put('/api/admin/messages/:id/read', auth, (req, res) => {
   db.prepare('UPDATE messages SET is_read=1 WHERE id=?').run(req.params.id);
   res.json({ success: true });
 });
-
 app.delete('/api/admin/messages/:id', auth, (req, res) => {
   db.prepare('DELETE FROM messages WHERE id=?').run(req.params.id);
   res.json({ success: true });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n🚀 Server ready → http://localhost:${PORT}`);
   console.log(`🔐 Admin login → http://localhost:${PORT}/admin.html`);
-  console.log(`   username: admin | password: admin123\n`);
+  console.log(`   username: ${process.env.ADMIN_USERNAME || 'admin'} | password: ${process.env.ADMIN_PASSWORD || 'Noufal2026!'}\n`);
 });

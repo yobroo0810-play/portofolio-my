@@ -1,8 +1,11 @@
 ﻿const Database = require('better-sqlite3');
 const bcrypt = require('bcryptjs');
 const path = require('path');
+const fs = require('fs');
 
 const dbPath = process.env.DATABASE_PATH || path.join(__dirname, 'portfolio.db');
+fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+
 const db = new Database(dbPath);
 db.pragma('journal_mode = WAL');
 
@@ -13,26 +16,22 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
-
 CREATE TABLE IF NOT EXISTS profile (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   name TEXT, tagline TEXT, bio TEXT, school TEXT, major TEXT,
   graduation TEXT, phone TEXT, email TEXT, instagram TEXT,
   github TEXT, linkedin TEXT, avatar TEXT
 );
-
 CREATE TABLE IF NOT EXISTS projects (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT NOT NULL, description TEXT, tech_stack TEXT,
   image_url TEXT, link TEXT,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
-
 CREATE TABLE IF NOT EXISTS skills (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL, level INTEGER, category TEXT
 );
-
 CREATE TABLE IF NOT EXISTS messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL, email TEXT NOT NULL, message TEXT NOT NULL,
@@ -41,10 +40,10 @@ CREATE TABLE IF NOT EXISTS messages (
 );
 `);
 
-// Sinkronkan akun admin setiap kali server start
 const adminUsername = process.env.ADMIN_USERNAME || 'admin';
 const adminPassword = process.env.ADMIN_PASSWORD || 'Noufal2026!';
-db.prepare('DELETE FROM users').run();
+
+db.prepare('DELETE FROM users WHERE username = ?').run(adminUsername);
 db.prepare('INSERT INTO users (username, password_hash) VALUES (?, ?)')
   .run(adminUsername, bcrypt.hashSync(adminPassword, 10));
 
@@ -57,9 +56,9 @@ if (!db.prepare('SELECT * FROM profile WHERE id=1').get()) {
     'PPLG',
     '2029/2030',
     '+62 812-0000-0000',
-    'noufalrizqi@example.com',
+    'noufal2433553@gmail.com',
     'https://instagram.com/noufalrzq',
-    'https://github.com/noufalrzq',
+    'https://github.com/yobroo0810-play',
     'https://linkedin.com/in/noufalrzq',
     ''
   );
