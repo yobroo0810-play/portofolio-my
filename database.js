@@ -1,4 +1,4 @@
-﻿const Database = require('better-sqlite3');
+const Database = require('better-sqlite3');
 const bcrypt = require('bcryptjs');
 const path = require('path');
 const fs = require('fs');
@@ -57,7 +57,7 @@ if (!db.prepare('SELECT * FROM profile WHERE id=1').get()) {
     '2029/2030',
     '+62 812-0000-0000',
     'noufal2433553@gmail.com',
-    'https://instagram.com/noufalrzq',
+    'https://www.instagram.com/sinoppppaalll/',
     'https://github.com/yobroo0810-play',
     'https://linkedin.com/in/noufalrzq',
     ''
